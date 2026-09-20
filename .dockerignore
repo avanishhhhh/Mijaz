@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+.env.local
+.env
+frontend/node_modules
+frontend/.next
+frontend/out
+logs/*.log
+.git
+.gitignore
+.vscode
+.idea

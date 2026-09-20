@@ -1,0 +1,1579 @@
+# 🎵 PMIS 2.0 — Screen-by-Screen UI/UX Blueprint
+
+Perfect. **Now we design the actual product before touching code.**
+
+I'm going to keep this at the **product/UI level** for now. No Antigravity prompt yet. We first lock the screens, interactions, and user journeys.
+
+The guiding principle:
+
+> **Every screen should help the user discover, understand, create, manage, or enjoy music.**
+
+Not just display data.
+
+---
+
+# 0. Global PMIS Shell
+
+Every screen should share the same basic structure.
+
+```text
+┌─────────────────────────────────────────────────────────────────┐
+│                         PMIS                                    │
+│                                                                 │
+│  SIDEBAR        MAIN CONTENT                                    │
+│                                                                 │
+│  🏠 Home        ┌─────────────────────────────────────────────┐  │
+│  ✨ Discover    │                                             │  │
+│  📚 Library     │              CURRENT SCREEN                 │  │
+│  🎨 Create      │                                             │  │
+│  🧠 Understand  │                                             │  │
+│  🔗 YouTube     │                                             │  │
+│                 │                                             │  │
+│                 └─────────────────────────────────────────────┘  │
+│                                                                 │
+│                 ✨ Ask PMIS...                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Important
+
+The bottom **Ask PMIS** interaction should be persistent where practical.
+
+It becomes the connective tissue of the application.
+
+---
+
+# SCREEN 01 — 🏠 HOME
+
+## Purpose
+
+Give the user an immediate sense of:
+
+> **"What can I do with my music right now?"**
+
+Not:
+
+> "Here are your database statistics."
+
+---
+
+## Layout
+
+### Header
+
+```text
+Good evening 👋
+
+What do you want to do with your music?
+```
+
+Then three large action cards:
+
+```text
+┌───────────────────┐
+│ ✨ DISCOVER        │
+│                   │
+│ Find music for    │
+│ any moment        │
+│                   │
+│ Explore →         │
+└───────────────────┘
+
+┌───────────────────┐
+│ 🎨 CREATE         │
+│                   │
+│ Build a playlist  │
+│ with AI           │
+│                   │
+│ Create →          │
+└───────────────────┘
+
+┌───────────────────┐
+│ 🧠 ASK PMIS       │
+│                   │
+│ Ask anything      │
+│ about your music  │
+│                   │
+│ Ask →             │
+└───────────────────┘
+```
+
+---
+
+## Recently Added
+
+Show the latest imported songs.
+
+```text
+Recently Added
+
+[Song] [Song] [Song] [Song] [Song]
+```
+
+Each card:
+
+* title
+* artist
+* playlist indicator
+* recently added indicator
+
+---
+
+## Your Playlists
+
+Show 4–6 playlist cards.
+
+```text
+Your Playlists                       View all →
+
+[Party] [Punjabi] [Workout] [Late Night]
+```
+
+---
+
+## Intelligent Suggestions
+
+This is important.
+
+PMIS can surface insights:
+
+```text
+✨ PMIS noticed
+
+You added 42 Punjabi songs recently.
+
+[Explore your Punjabi collection]
+```
+
+Another possibility:
+
+> You have 27 songs that aren't in any playlist.
+
+**[Organize Them]**
+
+This is where the product starts feeling intelligent.
+
+---
+
+# SCREEN 02 — ✨ DISCOVER
+
+## Purpose
+
+Natural-language music discovery.
+
+### Hero
+
+# What are you in the mood for?
+
+```text
+┌──────────────────────────────────────────────────────┐
+│ "30 energetic Punjabi songs for a house party"      │
+└──────────────────────────────────────────────────────┘
+
+                    ✨ Discover
+```
+
+---
+
+## Quick Discovery
+
+```text
+🔥 Party
+🚗 Road Trip
+💪 Workout
+🌙 Late Night
+❤️ Romantic
+🎧 Chill
+🕺 Bollywood
+🕰 Rediscover
+```
+
+These are **prompts**, not fixed filters.
+
+---
+
+## Intelligent Discovery
+
+Below:
+
+### Try asking PMIS
+
+```text
+"Songs similar to my Party playlist"
+
+"Find hidden gems I haven't heard recently"
+
+"Give me songs that gradually increase in energy"
+
+"Find songs connecting my Punjabi and Bollywood taste"
+```
+
+This makes the AI capability visible.
+
+---
+
+# SCREEN 03 — DISCOVER RESULTS
+
+Suppose user asks:
+
+> "AP Dhillon songs for a party"
+
+Top summary:
+
+```text
+✨ 34 tracks found
+
+Strong match
+Punjabi • High Energy • 2020s
+```
+
+Then results.
+
+### Recommendation cards
+
+Each track:
+
+```text
+01  Insane
+    AP Dhillon
+    Punjabi • High Energy
+
+    ✓ Fits your request
+```
+
+Actions:
+
+```text
+▶ Play
+＋ Add
+⋮
+```
+
+---
+
+## Global actions
+
+```text
+[▶ Play All]
+[⚡ Smart Queue]
+[🎨 Create Playlist]
+[＋ Add to Existing Playlist]
+```
+
+---
+
+## AI refinement
+
+Instead of making user start over:
+
+```text
+✨ Refine
+
+"More AP Dhillon"
+"Less repetitive"
+"More energetic"
+"Add some classics"
+"Make it 50 songs"
+```
+
+This is important.
+
+**Discovery becomes conversational.**
+
+---
+
+# SCREEN 04 — 📚 MY LIBRARY
+
+This is the main library hub.
+
+# My Library
+
+Top summary:
+
+```text
+352 Songs
+193 Artists
+21 Genres
+10 Languages
+29h 7m
+```
+
+But these are secondary.
+
+---
+
+## Main navigation
+
+```text
+ALL SONGS     PLAYLISTS     ARTISTS     GENRES
+```
+
+---
+
+# SCREEN 05 — ALL SONGS
+
+Your existing table remains useful here.
+
+But we'll improve its role.
+
+```text
+All Songs
+
+352 songs
+
+🔍 Search...
+
+[Recently Added] [Duplicates] [Unassigned]
+```
+
+Table:
+
+| Song | Artist | Genre | Year | Playlist(s) |
+| ---- | ------ | ----- | ---- | ----------- |
+
+### Critical improvement
+
+Playlist membership should be visible.
+
+Example:
+
+```text
+Insane
+AP Dhillon
+Punjabi
+Party • Favorites
+```
+
+Clicking a playlist badge opens that playlist.
+
+---
+
+## Song action menu
+
+```text
+⋮
+
+▶ Play
+＋ Add to Playlist
+✨ Find Similar
+📋 View Details
+```
+
+Later:
+
+```text
+🧠 Ask PMIS about this song
+```
+
+---
+
+# SCREEN 06 — PLAYLIST COLLECTION
+
+# Your Playlists
+
+Top:
+
+```text
+Your Playlists                     ＋ Create Playlist
+```
+
+Sections:
+
+### Imported from YouTube
+
+```text
+[Party]
+[Punjabi Favorites]
+[Workout]
+```
+
+### Created with PMIS
+
+```text
+[Late Night Drive]
+[House Party 2026]
+```
+
+---
+
+## Playlist Card
+
+Each card should show:
+
+```text
+┌──────────────────────────┐
+│                          │
+│      COVER ART           │
+│                          │
+├──────────────────────────┤
+│ AP Dhillon Party         │
+│ 42 songs • 2h 38m        │
+│ Punjabi • High Energy    │
+│                          │
+│ [Open]              ⋮    │
+└──────────────────────────┘
+```
+
+### Future
+
+Generate playlist cover automatically from its Music DNA.
+
+For now, we can use:
+
+* generated abstract cover
+* gradient
+* artist imagery where available
+* deterministic fallback
+
+---
+
+# SCREEN 07 — PLAYLIST DETAIL
+
+This is a **major screen**.
+
+Example:
+
+# AP Dhillon Party
+
+```text
+← Playlists
+
+             [Playlist Artwork]
+
+AP Dhillon Party
+42 songs • 2h 38m
+Imported from YouTube
+
+[▶ Play]
+[⚡ Queue]
+[✨ Enhance]
+[↗ YouTube]
+[⋮]
+```
+
+---
+
+## Playlist Overview
+
+```text
+Top Artist       AP Dhillon
+Top Genre        Punjabi
+Top Mood         Energetic
+Main Era         2020s
+```
+
+---
+
+## Playlist Health
+
+```text
+Energy
+█████████░ 91%
+
+Artist Diversity
+██████░░░░ 62%
+
+Genre Diversity
+███████░░░ 71%
+```
+
+This is much more useful than generic analytics.
+
+---
+
+# SCREEN 08 — PLAYLIST SONGS
+
+Within the same screen:
+
+```text
+42 Songs
+
+01  Insane              AP Dhillon
+02  Excuses             AP Dhillon
+03  Brown Munde         AP Dhillon
+04  With You            AP Dhillon
+...
+```
+
+Actions:
+
+```text
+☑ Multi-select
+
+Remove
+Add to Playlist
+Move
+```
+
+Eventually drag-and-drop.
+
+---
+
+# SCREEN 09 — ASK THIS PLAYLIST
+
+This is embedded directly into Playlist Detail.
+
+```text
+🧠 Ask about this playlist
+
+┌────────────────────────────────────────────┐
+│ Ask anything about AP Dhillon Party...   │
+└────────────────────────────────────────────┘
+```
+
+Suggested questions:
+
+```text
+Which artist dominates this playlist?
+
+What is the most common genre?
+
+Which songs are repetitive?
+
+Find 10 similar songs.
+
+Make this more energetic.
+
+Make this playlist 50 songs.
+```
+
+---
+
+# SCREEN 10 — PLAYLIST INSIGHTS
+
+Still within playlist context.
+
+### Overview
+
+```text
+42 Tracks
+2h 38m
+```
+
+### Artists
+
+```text
+AP Dhillon       18
+Shubh              7
+Karan Aujla        5
+...
+```
+
+### Genres
+
+```text
+Punjabi Hip-Hop   29
+Punjabi Pop        8
+...
+```
+
+### Languages
+
+```text
+Punjabi           38
+Hindi               4
+```
+
+### Mood
+
+```text
+Energetic         31
+Confident         18
+Chill              7
+```
+
+These values can leverage the existing analytics layer, which already computes distributions across artists, genres, languages, moods and other metadata. 
+
+---
+
+# SCREEN 11 — PLAYLIST STUDIO
+
+This is a new major feature.
+
+# 🎨 Playlist Studio
+
+```text
+AP Dhillon Party
+
+42 Songs
+```
+
+### Left: Playlist
+
+```text
+☰ Insane
+☰ Excuses
+☰ Brown Munde
+☰ With You
+...
+```
+
+Actions:
+
+```text
+Remove
+Reorder
+```
+
+---
+
+### Right: Playlist Copilot
+
+```text
+✨ Playlist Copilot
+
+What should I change?
+
+[ Make it more energetic ]
+
+[ Add 10 songs ]
+
+[ Remove repetitive songs ]
+
+[ Add more AP Dhillon ]
+
+[ Improve transitions ]
+```
+
+Or free text:
+
+```text
+┌──────────────────────────────┐
+│ "Make this better for a     │
+│  house party"                │
+└──────────────────────────────┘
+
+             [✨ Apply]
+```
+
+---
+
+# SCREEN 12 — AI PLAYLIST CREATION
+
+# Create with AI
+
+```text
+Tell PMIS what you want.
+
+┌────────────────────────────────────────────┐
+│ 50 energetic Punjabi songs for a house    │
+│ party, mostly 2020s with some classics    │
+└────────────────────────────────────────────┘
+```
+
+Options:
+
+```text
+Songs
+[10] [20] [30] [50] [Custom]
+
+Duration
+[30m] [1h] [2h] [3h] [Custom]
+```
+
+Then:
+
+**✨ Create Playlist**
+
+---
+
+# SCREEN 13 — AI PLAYLIST REVIEW
+
+This should **not automatically save** the playlist.
+
+PMIS says:
+
+```text
+✨ Created 50 songs
+
+Your playlist:
+50 songs • 3h 12m
+
+92% match to your request
+```
+
+Then:
+
+```text
+YOUR PLAYLIST
+
+01 Song
+02 Song
+03 Song
+...
+50 Song
+```
+
+---
+
+## User control
+
+```text
+[Remove Selected]
+[Add Songs]
+[Reorder]
+```
+
+---
+
+## AI suggestions
+
+```text
+✨ PMIS Suggestions
+
+You may want to add:
+
++ Song A
++ Song B
++ Song C
+```
+
+Then:
+
+```text
+[Save Playlist]
+[Continue Editing]
+```
+
+---
+
+# SCREEN 14 — SMART QUEUE
+
+# Build a Listening Session
+
+```text
+What should we play?
+
+┌──────────────────────────────────────┐
+│ "Energetic Punjabi songs"           │
+└──────────────────────────────────────┘
+```
+
+Then:
+
+### Number of songs
+
+```text
+10   20   30   50   100   Custom
+```
+
+### Duration
+
+```text
+30m   60m   90m   2h   Custom
+```
+
+### Flow
+
+```text
+☑ Smooth transitions
+☑ Avoid repeated artists
+☑ Maintain energy
+```
+
+The existing Smart Queue backend already supports target duration, maximum track count and transition smoothing, so these controls map cleanly onto existing capabilities. 
+
+---
+
+# SCREEN 15 — ASK PMIS
+
+Separate global intelligence experience.
+
+# 🧠 Ask PMIS
+
+```text
+Ask anything about your music.
+
+┌────────────────────────────────────────────┐
+│ Which artist appears in the most          │
+│ playlists?                                │
+└────────────────────────────────────────────┘
+
+                    [Ask PMIS]
+```
+
+---
+
+## Answer
+
+```text
+AP Dhillon appears in 7 playlists,
+more than any other artist.
+
+Your playlists:
+• Party
+• Punjabi Favorites
+• Road Trip
+...
+```
+
+Then:
+
+### Suggested actions
+
+```text
+[Create AP Dhillon Playlist]
+
+[Find Similar Artists]
+
+[Show All 18 Songs]
+```
+
+This is crucial:
+
+> **AI answers should lead to actions.**
+
+Not just text.
+
+---
+
+# SCREEN 16 — MUSIC DNA
+
+# Your Music DNA
+
+```text
+Your library has a strong preference for:
+
+🔥 High Energy
+🎧 Punjabi / Hip-Hop
+📅 2020s
+🌙 Late Night
+```
+
+---
+
+## Musical Worlds
+
+```text
+🔥 Punjabi Party
+27%
+
+🌙 Chill / Late Night
+21%
+
+🎸 Classic Rock
+14%
+
+❤️ Bollywood Romance
+12%
+```
+
+The current Music DNA implementation already produces clusters based on metadata such as genre, language, era and mood, so this is primarily a **presentation/discovery redesign** initially. 
+
+---
+
+# SCREEN 17 — MUSIC DNA → DISCOVER
+
+This is where Music DNA becomes useful.
+
+Example:
+
+```text
+Your Punjabi collection is strong in
+high-energy music.
+
+But you have very little Punjabi
+acoustic/chill music.
+
+✨ Explore this side of your taste
+
+[Discover]
+```
+
+Click → Discover.
+
+This creates a loop:
+
+```text
+Music DNA
+   ↓
+Insight
+   ↓
+Discover
+   ↓
+Create Playlist
+```
+
+---
+
+# SCREEN 18 — YOUTUBE IMPORT
+
+Now we fix your biggest current UX problem.
+
+# Import from YouTube
+
+```text
+Paste a YouTube playlist
+
+┌───────────────────────────────────────────┐
+│ https://youtube.com/playlist?...          │
+└───────────────────────────────────────────┘
+
+              [Preview Playlist]
+```
+
+Not "Import Playlist" immediately.
+
+**Preview first.**
+
+---
+
+# SCREEN 19 — IMPORT REVIEW
+
+This should become one of PMIS's signature screens.
+
+Example:
+
+# AP Dhillon Party
+
+```text
+42 songs found
+
+✓ 31 New
+↻ 7 Already in Library
+🔁 3 Duplicates
+⚠ 1 Problem
+```
+
+---
+
+## Track selection
+
+| ✓ | Song        | Artist     | Status       |
+| - | ----------- | ---------- | ------------ |
+| ☑ | Insane      | AP Dhillon | 🟢 New       |
+| ☑ | Excuses     | AP Dhillon | 🟢 New       |
+| ☐ | Brown Munde | AP Dhillon | 🟡 Existing  |
+| ☐ | Summer High | AP Dhillon | 🟡 Existing  |
+| ☐ | Insane      | AP Dhillon | 🔴 Duplicate |
+
+Controls:
+
+```text
+[All]
+[New Only]
+[Existing]
+[Duplicates]
+```
+
+Then:
+
+```text
+31 / 42 selected
+
+              [Import 31 Songs]
+```
+
+---
+
+# SCREEN 20 — DUPLICATE EXPLANATION
+
+Click an existing song:
+
+```text
+Brown Munde
+
+Already in your PMIS library.
+
+Found in:
+• Punjabi Favorites
+• Party
+• Road Trip
+
+Added:
+August 10, 2026
+
+[Keep Unselected]
+[Import Anyway]
+```
+
+This is a tiny feature with **huge UX value**.
+
+---
+
+# SCREEN 21 — IMPORT PROGRESS
+
+We already have the foundation for live ingestion progress, so now it becomes part of the redesigned flow rather than a disconnected loading screen.
+
+```text
+Importing AP Dhillon Party
+
+████████████████░░░░ 78%
+
+24 / 31 songs
+
+✓ Fetching
+✓ Deduplicating
+→ Enriching metadata
+○ Indexing
+```
+
+Then:
+
+```text
+✓ Import Complete
+
+31 new songs added
+7 existing songs skipped
+3 duplicates skipped
+
+[Open Playlist]
+[View Library]
+```
+
+---
+
+# SCREEN 22 — PLAYLIST DELETE
+
+Delete is contextual.
+
+Inside:
+
+```text
+⋮
+```
+
+Options:
+
+```text
+Edit
+Duplicate
+Sync
+Export to YouTube
+Delete
+```
+
+Delete opens:
+
+```text
+Delete "AP Dhillon Party"?
+
+What should happen to its songs?
+
+○ Remove playlist only
+  Keep all songs in My Library
+
+○ Remove playlist and unused songs
+  Delete songs that aren't used elsewhere
+
+○ Let me choose
+```
+
+This directly respects your decision that deletion should be flexible.
+
+---
+
+# SCREEN 23 — YOUTUBE SYNC
+
+# YouTube Sync
+
+```text
+✓ YouTube Connected
+
+Your PMIS playlists
+
+AP Dhillon Party
+Last synced: Today
+
+Punjabi Favorites
+Last synced: Yesterday
+
+Workout
+Last synced: Aug 10
+```
+
+Actions:
+
+```text
+[Sync All]
+[Sync]
+```
+
+Later:
+
+```text
+PMIS → YouTube
+YouTube → PMIS
+```
+
+For the current phase, we focus on **syncing imported playlists with YouTube**, matching your Q10 answer.
+
+---
+
+# SCREEN 24 — ARTIST DETAIL
+
+# AP Dhillon
+
+```text
+18 songs
+7 playlists
+```
+
+Sections:
+
+```text
+Your Songs
+
+Your Playlists
+
+Top Genres
+
+Top Moods
+```
+
+Actions:
+
+```text
+[▶ Play]
+[＋ Add to Playlist]
+[✨ Find Similar]
+```
+
+---
+
+# SCREEN 25 — GENRE DETAIL
+
+# Punjabi
+
+```text
+86 songs
+37 artists
+5 playlists
+```
+
+Then:
+
+```text
+Top Artists
+Top Moods
+Top Eras
+Your Playlists
+```
+
+And:
+
+```text
+✨ Discover more Punjabi music
+```
+
+---
+
+# SCREEN 26 — GLOBAL SEARCH
+
+Search should search **entities**, not just songs.
+
+```text
+🔍 Search PMIS
+```
+
+Query:
+
+> AP Dhillon
+
+Results:
+
+```text
+ARTIST
+AP Dhillon
+
+SONGS
+18
+
+PLAYLISTS
+7
+
+GENRE
+Punjabi
+```
+
+---
+
+# SCREEN 27 — GLOBAL AI BAR
+
+Persistent bottom component:
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ ✨ Ask PMIS anything about your music...                   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Context changes depending on screen.
+
+On playlist:
+
+> "Add 10 similar songs."
+
+On artist:
+
+> "Create a playlist from this artist."
+
+On library:
+
+> "Which artist dominates my library?"
+
+On Music DNA:
+
+> "What should I explore next?"
+
+This is potentially **the single most important UX element** in PMIS 2.0.
+
+---
+
+# 28. The critical user journeys
+
+Now let's make sure all screens connect.
+
+## Journey 1 — Import
+
+```text
+YouTube
+   ↓
+Paste URL
+   ↓
+Preview
+   ↓
+Detect duplicates
+   ↓
+Select songs
+   ↓
+Import
+   ↓
+Playlist created
+   ↓
+Playlist Detail
+```
+
+---
+
+## Journey 2 — Discover
+
+```text
+Discover
+   ↓
+Natural language
+   ↓
+AI interpretation
+   ↓
+Recommendations
+   ↓
+Play / Queue / Add
+   ↓
+Playlist Studio
+```
+
+---
+
+## Journey 3 — Create
+
+```text
+Create
+   ↓
+Prompt
+   ↓
+AI generates 50
+   ↓
+Review
+   ↓
+Remove / Add
+   ↓
+AI Improve
+   ↓
+Save
+   ↓
+Export to YouTube
+```
+
+---
+
+## Journey 4 — Understand
+
+```text
+Library
+   ↓
+Playlist
+   ↓
+Insights
+   ↓
+Ask PMIS
+   ↓
+Action
+```
+
+---
+
+## Journey 5 — Explore Yourself
+
+```text
+Music DNA
+   ↓
+Taste insight
+   ↓
+Discover
+   ↓
+Create Playlist
+```
+
+---
+
+# 29. The most important product loop
+
+This is ultimately what PMIS should enable:
+
+```text
+                  ┌───────────┐
+                  │   LISTEN  │
+                  └─────┬─────┘
+                        ↓
+                  ┌───────────┐
+                  │  LIBRARY  │
+                  └─────┬─────┘
+                        ↓
+                 ┌────────────┐
+                 │ UNDERSTAND │
+                 └─────┬──────┘
+                       ↓
+                 ┌────────────┐
+                 │  DISCOVER  │
+                 └─────┬──────┘
+                       ↓
+                  ┌───────────┐
+                  │  CREATE   │
+                  └─────┬─────┘
+                        ↓
+                  ┌───────────┐
+                  │   EDIT    │
+                  └─────┬─────┘
+                        ↓
+                  ┌───────────┐
+                  │  YOUTUBE  │
+                  └─────┬─────┘
+                        ↓
+                      LISTEN
+```
+
+**That's PMIS.**
+
+---
+
+# 30. What is existing vs what is new?
+
+This is important before implementation.
+
+### 🟢 Already have strong foundations
+
+* Playlist ingestion
+* Track ingestion
+* Metadata enrichment
+* Deduplication
+* SQLite persistence
+* Playlist relationships
+* Search/query parsing
+* Hybrid retrieval
+* Ranking
+* Recommendations
+* Smart Queue
+* Library analytics
+* Music DNA
+* YouTube integration
+
+The existing architecture already has clear separation between these components.     
+
+### 🟡 Need UI/product integration
+
+* Playlist collection
+* Playlist detail
+* Playlist insights
+* Contextual analytics
+* Import review
+* Duplicate explanation
+* Playlist management
+* Better navigation
+* Home
+* Discover experience
+* YouTube Sync UX
+
+### 🔴 New intelligence/product capabilities
+
+* Ask PMIS
+* Playlist Copilot
+* AI playlist editing
+* Natural-language playlist modification
+* AI discovery refinement
+* AI playlist health
+* AI playlist cover generation
+* advanced taste insights
+
+We should **not try to build all 🔴 features in the first pass.**
+
+---
+
+# 31. PMIS 2.0 Implementation Order
+
+This is where I want to be disciplined.
+
+## Phase 1 — UX Foundation
+
+**Build first:**
+
+1. Global PMIS shell
+2. Sidebar
+3. Home
+4. My Library
+5. Playlist Collection
+6. Playlist Detail
+7. All Songs improvements
+8. Artist/Genre views
+
+---
+
+## Phase 2 — Import Experience
+
+9. YouTube Import page
+10. Playlist Preview
+11. Duplicate detection display
+12. Select/deselect songs
+13. Import confirmation
+14. Progress
+15. Completion screen
+
+---
+
+## Phase 3 — Playlist Intelligence
+
+16. Playlist analytics
+17. Playlist health
+18. Ask Playlist
+19. Delete/manage playlist
+20. Playlist ↔ Library relationships
+
+---
+
+## Phase 4 — Creation
+
+21. Playlist Studio
+22. AI generation
+23. Add/remove songs
+24. AI refinement
+25. Smart Queue integration
+26. Save playlist
+
+---
+
+## Phase 5 — AI Layer
+
+27. Ask PMIS
+28. Natural-language discovery
+29. AI refinement
+30. Music DNA redesign
+31. AI taste insights
+
+---
+
+## Phase 6 — YouTube
+
+32. Sync
+33. Export PMIS playlist to YouTube
+34. Sync status
+35. Conflict handling
+
+---
+
+# 32. And this is where I want to be strict
+
+### We should NOT do this:
+
+> "Antigravity, redesign the entire PMIS and implement all features."
+
+That is exactly how we end up with another giant change that breaks ingestion, search, or Smart Queue.
+
+Instead, our first Antigravity task should be:
+
+> **Implement PMIS 2.0 UX Foundation only.**
+
+No AI Copilot yet.
+
+No new recommendation engine.
+
+No massive backend rewrite.
+
+No speculative features.
+
+---
+
+# 33. The first milestone should look like this
+
+After Phase 1 + Phase 2, opening PMIS should feel approximately like:
+
+```text
+🎵 PMIS
+
+🏠 Home
+✨ Discover
+📚 My Library
+   ├── Songs
+   ├── Playlists
+   ├── Artists
+   └── Genres
+
+🎨 Create
+   ├── Playlist Studio
+   └── Smart Queue
+
+🧠 Understand
+   ├── Ask PMIS
+   └── Music DNA
+
+🔗 YouTube
+   ├── Import
+   └── Sync
+```
+
+And **the first thing we should actually make work beautifully is:**
+
+```text
+YouTube Playlist
+       ↓
+Preview
+       ↓
+42 songs found
+       ↓
+31 new
+7 existing
+3 duplicate
+1 problem
+       ↓
+User selects
+       ↓
+Import
+       ↓
+Playlist appears in My Library
+       ↓
+Open Playlist
+       ↓
+See songs + insights + analytics
+```
+
+That single flow fixes your biggest complaint:
+
+> **"Playlist ingestion feels disconnected."**
+
+It becomes the entry point into the entire PMIS experience.
+
+---
+
+## One final product principle
+
+I want us to use this rule for every future feature:
+
+> ### **Don't add features to PMIS. Connect capabilities.**
+
+We already have ingestion, retrieval, recommendation, Smart Queue, analytics and Music DNA.
+
+The problem isn't necessarily that PMIS lacks backend intelligence.
+
+**The problem is that the user doesn't experience those capabilities as one intelligent system yet.**
+
+PMIS 2.0 should fix exactly that.
+
+**This blueprint is now our UX baseline.** The next step should be turning **Phase 1 — UX Foundation** into a tightly scoped Antigravity implementation prompt, with explicit **DO / DON'T TOUCH** boundaries around the existing backend.
