@@ -19,6 +19,7 @@ node_modules/
 .next/
 
 # Logs & temp
+data/covers/
 logs/*.log
 scratch/
 *.tmp
